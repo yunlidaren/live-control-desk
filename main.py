@@ -133,7 +133,14 @@ def run_frozen_self_test() -> int:
 
     win = MainWindow(config=cfg, db=db)
     win.close()
-    print(f"[SELF-TEST OK] root={root} db={get_db_path()} archive={archive_dir}")
+    (get_data_dir() / "self_test_ok.txt").write_text(f"OK\nroot={root}\n", encoding="utf-8")
+    if sys.stdout is not None:
+        try:
+            if hasattr(sys.stdout, "reconfigure"):
+                sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+            print(f"[SELF-TEST OK] root={root}")
+        except Exception:
+            pass
     return 0
 
 

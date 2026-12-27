@@ -61,6 +61,11 @@ USAGE_GUIDE_TEXT = """==========================================================
 
 
 def main() -> int:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    if hasattr(sys.stderr, "reconfigure"):
+        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+
     project_root = Path(__file__).resolve().parent
     spec_path = project_root / "LiveControlDesk.spec"
     build_dir = project_root / "build"
@@ -73,6 +78,9 @@ def main() -> int:
         shutil.rmtree(dist_dir)
 
     print("[2/4] 开始执行 PyInstaller (--onedir --noconsole) 打包...")
+    sub_env = os.environ.copy()
+    sub_env["PYTHONUTF8"] = "1"
+    sub_env["PYTHONIOENCODING"] = "utf-8"
     cmd = [
         sys.executable,
         "-m",
@@ -81,7 +89,7 @@ def main() -> int:
         "--clean",
         str(spec_path),
     ]
-    subprocess.run(cmd, cwd=str(project_root), check=True)
+    subprocess.run(cmd, cwd=str(project_root), env=sub_env, check=True)
 
     if not dist_dir.exists():
         raise RuntimeError(f"打包目录未生成: {dist_dir}")
@@ -120,6 +128,8 @@ def main() -> int:
     # 执行冻结态冒烟自检（无头环境开启 offscreen 渲染）
     print("[4/4] 运行冻结二进制 --self-test 核验外部路径与图像编码插件...")
     env = os.environ.copy()
+    env["PYTHONUTF8"] = "1"
+    env["PYTHONIOENCODING"] = "utf-8"
     if not is_win or env.get("CI") == "true":
         env.setdefault("QT_QPA_PLATFORM", "offscreen")
     subprocess.run([str(exe_path), "--self-test"], cwd=str(dist_dir), env=env, check=True)

@@ -1,6 +1,8 @@
 @echo off
 chcp 65001 >nul
 setlocal EnableDelayedExpansion
+set PYTHONUTF8=1
+set PYTHONIOENCODING=utf-8
 
 echo ====================================================================
 echo   直播中控防错工作台 v2.0 - Win10(64位) / Win11 绿色免安装版一键打包
