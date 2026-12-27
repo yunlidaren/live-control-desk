@@ -1,0 +1,5 @@
+# 直播中控防错工作台 — 纯净最小化依赖清单
+# 严格不使用重型 gRPC / Protobuf / pandas / numpy / Pillow 等库，保障 Win10 64位 / Win11 绿色版轻量稳定
+PySide6>=6.8.0
+requests>=2.31.0
+pyinstaller>=6.10.0

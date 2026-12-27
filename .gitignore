@@ -1,0 +1,19 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# PyInstaller 构建产物
+build/
+dist/
+
+# 运行时外部数据与本地归档（便携版用户数据不入库）
+data/
+直播中控归档/
+*.db
+*.db-wal
+*.db-shm
+*.log
